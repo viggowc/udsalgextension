@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udsalgstracker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Udsalgstracker</h1>
+            <div class="header-actions">
+                <button id="favoritesBtn" class="icon-btn" title="Show favorites only" aria-pressed="false">&#9734;</button>
+                <button id="settingsBtn" class="icon-btn" title="Settings">&#9881;</button>
+            </div>
+        </header>
+
+        <div class="status-section">
+            <p id="status" class="status-text">Loading data...</p>
+            <button id="refreshBtn" class="refresh-btn">Refresh</button>
+        </div>
+
+        <div id="storeFilter" class="store-filter" hidden></div>
+
+        <div id="salesContainer" class="sales-container" aria-live="polite">
+            <div class="skeleton-group">
+                <div class="skeleton skeleton-header"></div>
+                <div class="skeleton skeleton-row"></div>
+                <div class="skeleton skeleton-row"></div>
+            </div>
+        </div>
+
+        <div id="noSalesMessage" class="no-sales" hidden>
+            <p>No sales found right now.</p>
+        </div>
+
+        <footer>
+            <p class="footer-text" id="lastUpdate">Last updated: never</p>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" hidden>
+        <div class="modal-content">
+            <button class="close" id="closeSettings" aria-label="Close">&times;</button>
+            <h2>Settings</h2>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="backendUrl">Backend URL</label>
+                    <input type="url" id="backendUrl" placeholder="http://localhost:8000" required>
+                </div>
+                <div class="form-group">
+                    <label for="updateInterval">Update interval (minutes)</label>
+                    <input type="number" id="updateInterval" min="5" max="120" value="30" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="notificationsEnabled" checked>
+                        Enable browser notifications
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="darkMode">
+                        Dark mode
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">Save settings</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
